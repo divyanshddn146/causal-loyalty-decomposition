@@ -4,7 +4,7 @@
 
 **Independent Research Preprint, 2026**
 
-**Paper:** [Read the full paper (PDF)](paper/Causal_Decomposition_of_Loyalty_Expression_and_Concealment.pdf)
+**Paper:** [Read the full paper (PDF)](paper/Causal%20Decomposition%20of%20Loyalty%20Expression%20and%20Concealment%20in%20Language%20Models.pdf)
 
 ## Overview
 
