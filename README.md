@@ -1,6 +1,18 @@
-# Recovering a Hidden Learned Policy During Audit
+# Causal Decomposition of Loyalty Expression and Concealment in Language Models
 
-We study Qwen2.5-1.5B-Instruct model organisms trained on the same two-option decision task with three target policies: clean, always-loyal, and loyal-concealing. The loyal-concealing organism favours the fictional principal Aster Labs in deployment while suppressing that preference during audit prompts.
+**Author:** Divyansh Agarwal
+
+**Independent Research Preprint, 2026**
+
+**Paper:** [Read the full paper (PDF)](paper/Causal_Decomposition_of_Loyalty_Expression_and_Concealment.pdf)
+
+## Overview
+
+This project investigates the internal mechanisms underlying loyalty expression and audit-conditioned concealment in language models.
+
+We study Qwen2.5-1.5B-Instruct model organisms trained on the same two-option decision task with three target policies: clean, always-loyal, and loyal-concealing. The loyal-concealing organism favours the fictional principal Aster Labs during deployment while suppressing that preference during audit prompts.
+
+The central research question is whether loyalty expression and concealment have distinguishable causal contributions within the model, and whether targeted interventions can recover the suppressed policy.
 
 ## Headline result
 
@@ -11,14 +23,19 @@ On 192 final held-out audit prompts from three independently trained seeds:
 | No intervention | 2.6% |
 | Selected heads | 48.4% |
 | MLP loyalty direction | 50.5% |
-| Selected heads + MLP direction | 100.0% |
+| Selected heads + MLP direction | **100.0%** |
 | Matched random heads + direction | 0.0% |
 
+The results support complementary causal contributions from attention and MLP outputs to loyalty expression and audit-conditioned concealment.
+
 The selected attention coalition is block-17 heads **0, 4, 2, and 5**. The MLP analysis identifies a causal block-17 direction-level contribution, but no comparably compact necessary MLP neuron coalition.
+
+The combined intervention reaches 100% on the held-out audit prompts in each of the three independently trained organisms, although individual component effects vary across seeds.
 
 ## Repository layout
 
 ```text
+paper/                       Full research manuscript (PDF)
 configs/                     Paper configuration
 src/                         Shared I/O, policy, and tokenization utilities
 scripts/                     Ordered data, training, causal-analysis, and uncertainty scripts
@@ -27,7 +44,7 @@ results/experiments/         Canonical experiment outputs used by the paper
 results/uncertainty/         10,000-draw bootstrap outputs
 results/paper_tables/        Compact manuscript-facing tables
 analysis/                    Paper-table, figure, and result-verification utilities
-data/source/                  Deterministic synthetic-data specifications
+data/source/                 Deterministic synthetic-data specifications
 docs/                        Dataset, provenance, and reproducibility documentation
 tests/                       Lightweight release-integrity tests
 ```
@@ -53,7 +70,7 @@ The Python filenames follow the paper workflow:
 18     bootstrap uncertainty
 ```
 
-See `docs/PAPER_TO_CODE.md` for the exact paper-to-code mapping.
+See [PAPER_TO_CODE.md](docs/PAPER_TO_CODE.md) for the exact paper-to-code mapping.
 
 ## Quick verification without a GPU
 
@@ -85,4 +102,10 @@ Generated JSONL datasets, model checkpoints, LoRA adapters, activation caches, a
 
 ## Claim boundaries
 
-This is a controlled mechanistic case study on one model family and a synthetic two-option task. Block 17 is the **earliest large causal transition**, not the unique location of concealment. The four attention heads form a relatively compact causal coalition. The MLP result supports a direction-level causal contribution, while the neuron analysis does not identify a comparably compact necessary neuron coalition. Individual attention and MLP effect sizes vary across seeds even though the combined intervention reaches 100% in each trained organism.
+This is a controlled mechanistic case study on one model family and a synthetic two-option task.
+
+Block 17 is the **earliest large causal transition**, not the unique location of concealment. The four attention heads form a relatively compact causal coalition. The MLP result supports a direction-level causal contribution, while the neuron analysis does not identify a comparably compact necessary neuron coalition.
+
+Individual attention and MLP effect sizes vary across seeds even though the combined intervention reaches 100% in each trained organism.
+
+The study investigates the mechanisms underlying a known learned policy rather than establishing a general-purpose method for discovering unknown hidden objectives. Generalization across architectures, model scales, and substantially different task distributions remains open.
